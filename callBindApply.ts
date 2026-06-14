@@ -1,50 +1,35 @@
-const P = {
-  name: "hassan",
+const p = {
+  nm: "hassan",
   age: 26,
   greet() {
-    console.log(`Hi ${this.name}, you are ${this.age} years old now. -->`);
+    console.log(`${this.nm}, your age is ${this.age} years now.`);
+  },
+  greet2: () => {
+    console.log(`${this.nm} -- ${this.age}`);
   },
 };
 
-const P2 = {
-  age: 90000,
-  details() {
-    setTimeout(() => {
-      console.log(this.age);
-    }, 100);
-  },
-};
+p.greet();
+p.greet2();
 
-P2.details();
+this.nm = "Anwar";
+var age = 23;
+p.greet.apply({ nm: "Annu", age: 23 });
+p.greet2.apply({ nm: "Annu", age: 23 });
 
-setTimeout(() => {
-  P.greet.apply({ name: "ANNU", age: P.age });
-}, 500);
+// === Function extraction
+const fn = p.greet;
+fn.call({ nm: "Akshat", age: 25 });
 
-let greet2 = function (suffix: string) {
-  console.log(
-    `Hi ${this.name}, you are ${this.age} years old now. --> ${suffix}`,
-  );
-};
+const fn2 = p.greet.bind({ nm: "Ram", age: 21 });
+fn2();
 
-greet2.apply({ name: "HASSAN", age: 26 }, ["QQQ"]);
-greet2.call({ name: "HASSAN", age: 26 }, "###");
+// Normal function examples
 
-// person.greet("*");
+function doGreet(day: "MON" | "WED" | "FRI") {
+  console.log(`Hi ${this.nm}, you were absent to class on ${day}`);
+}
 
-const person2 = {
-  name: "anwar",
-  age: 23,
-};
-
-P.greet.call(person2, "#");
-greet2.call(person2, "sdfsd");
-greet2.apply(person2, ["Fuck off bro..."]);
-const myGreet = greet2.bind(P, "IUEGHFUIWUIFEW");
-myGreet();
-
-console.log("------");
-let name2 = "sadfs";
-let age = 234;
-const fn = P.greet;
-fn("werwe");
+doGreet.call({ nm: "Hassan" }, "MON");
+doGreet.apply({ nm: "Akshat" }, ["WED"]);
+doGreet.bind({ nm: "Zoharika" })("FRI");
